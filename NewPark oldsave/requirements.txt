@@ -1,0 +1,17 @@
+streamlit
+numpy
+pandas
+torch
+torchvision
+librosa
+matplotlib
+praat-parselmouth
+soundfile
+shap
+scipy
+streamlit-mic-recorder
+pydub
+opencv-python
+scikit-image
+scikit-learn
+pillow

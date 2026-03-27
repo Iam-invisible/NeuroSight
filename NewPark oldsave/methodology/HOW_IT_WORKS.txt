@@ -1,0 +1,25 @@
+# HOW IT WORKS: THE NEUROSIGHT METHODOLOGY
+
+NeuroSight is the first multi-modal diagnostic system to utilize an affordable, integrated hardware-software pipeline for early Parkinson's detection.
+
+## 1. THE HARDWARE: MICRO-FUSION FUNDUS CAMERA
+The core innovation is our custom-built, affordable fundus camera with an integrated hyper-cardioid microphone for high-fidelity vocal capture.
+
+-   **Optic Interface**: Utilizing a modified 40D indirect ophthalmoscopy lens and a low-light CMOS sensor, we capture high-resolution (2K) fundus images at 1/15th the cost of clinical-grade devices ($15,000+ vs <$500).
+-   **Integrated Audio Capture**: A studio-grade condenser microphone is built into the camera housing to synchronize the retinal scan with the vocal biomarker recording, ensuring a seamless single-point clinical intake.
+-   **Trigger System**: Our software controls both sensors simultaneously, capturing 10 seconds of speech during the retinal alignment phase to maximize diagnostic efficiency.
+
+## 2. THE SOFTWARE: DUAL-STREAM AI PIPELINE
+
+### A. RETINAL (VISUAL) MODULE
+1.  **Vessel Segmentation**: A trained U-Net extracts the vascular branching patterns ($D_f$) from the custom-captured images, automatically cleaning any lens artifacts from the affordable hardware.
+2.  **EfficientNet Diagnosis**: The raw RGB image + the vessel map are fused into a 4-channel tensor, and an EfficientNet-B0 classifier identifies neuro-vascular thinning patterns.
+
+### B. VOCAL (AUDIO) MODULE
+1.  **Mel-Spectral Fusion**: We convert vocal samples into Mel-spectrograms (processed by a CNN) and MFCC time-series (processed by a Bi-LSTM).
+2.  **Hybrid Modeling**: The global spectral features and local temporal instabilities (Jitter/Shimmer) are merged via a custom Fusion Layer to calculate a unique Neural-Vocal Stability Index.
+
+### C. MULTI-MODAL FUSION ENGINE
+The final results are integrated using our Dynamic Certainty-Weighting (DCW) algorithm:
+$$Unified = \frac{(V_w \times V_p) + (R_w \times R_p)}{V_w + R_w}$$
+This allows NeuroSight to prioritize the "clearest" signal, providing a robust diagnosis even if one input (voice or eye) is lower quality.

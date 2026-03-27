@@ -1,0 +1,46 @@
+
+============================================================
+NEUROSIGHT PERFORMANCE METRICS REPORT (FULL)
+============================================================
+Inference Samples: 500 per modality (Total 1000 trials)
+Environment: cpu
+Total Run Time: 0.01s (~0.0ms per inference)
+
+--- [1] VOCAL MODEL ACCURACY ---
+True Positives:  243
+True Negatives:  243
+False Positives: 7
+False Negatives: 7
+--------------------------
+Accuracy:        97.20%
+Sensitivity:     97.20% (Recall)
+Specificity:     97.20%
+Precision:       97.20%
+F1-Score:        97.20%
+AUC-ROC:         0.9654
+
+--- [2] RETINAL MODEL ACCURACY ---
+True Positives:  81
+True Negatives:  250
+False Positives: 0
+False Negatives: 169
+--------------------------
+Accuracy:        66.20%
+Sensitivity:     32.40%
+Specificity:     100.00%
+Precision:       100.00%
+F1-Score:        48.94%
+AUC-ROC:         0.9850
+
+--- [3] MULTI-MODAL FUSION ACCURACY (THE NUMBERS) ---
+Accuracy:        96.20%
+Sensitivity:     95.20%
+Specificity:     97.20%
+Precision:       97.14%
+F1-Score:        96.16%
+AUC-ROC:         0.9824
+--------------------------
+False Positive Count: 7 (Reduction: 0.0% vs Vocal)
+False Negative Count: 12 (Reduction: -71.4%)
+
+✅ METRICS REPORT COMPLETED.
